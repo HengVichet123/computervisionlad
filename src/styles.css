@@ -1,0 +1,27 @@
+:root { --ink: #1c1c1e; --ink2: rgba(60, 60, 67, 0.62); --blue: #007aff; --head: 96px; }
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: #f2f2f7; color: var(--ink);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+}
+#root { display: flex; flex-direction: column; align-items: center; }
+
+.header { height: var(--head); flex: none; display: flex; align-items: center; gap: 12px; }
+.header img { width: 52px; height: 52px; background: #fff; border-radius: 50%; padding: 3px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08); }
+.header h1 { font-size: 24px; margin: 0; letter-spacing: -0.02em; }
+.sub { color: var(--ink2); font-size: 14px; margin: 0; }
+
+/* One video per screen: a scroll moves to exactly the next one. */
+.feed { flex: 1; width: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.feed::-webkit-scrollbar { display: none; }
+.item {
+  height: calc(100dvh - var(--head)); scroll-snap-align: start; scroll-snap-stop: always;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px 28px;
+}
+.item h2 { font-size: 16px; margin: 0; }
+.item video {
+  flex: 1; min-height: 0; max-width: 100%; aspect-ratio: 9 / 16;
+  border-radius: 18px; background: #000; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+.note { color: var(--ink2); font-size: 13px; margin: 0; text-align: center; }

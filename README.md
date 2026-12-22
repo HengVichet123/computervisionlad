@@ -1,4 +1,4 @@
-<img src="logo.png" width="96" alt="ComputerVisionLad logo">
+<img src="public/logo.png" width="96" alt="ComputerVisionLad logo">
 
 # ComputerVisionLad
 
@@ -10,16 +10,24 @@ A place for my computer vision lesson videos. I add new ones here over time, and
 
 ## How it works
 
-The viewer is a single page, `index.html`, with no framework and no build step. It shows each video with its title and cover, and works on phones and computers. GitHub Pages hosts it.
+A Vite + React + TypeScript app. GitHub Actions builds it on every push to `main` and deploys it to GitHub Pages.
+
+- `src/videos.ts`: the list of videos, in lesson order
+- `src/components/`: `Header`, `VideoFeed` (one video per screen), `VideoItem`
+- `src/hooks/useOneAtATime.ts`: the video on screen autoplays; only one plays at a time
+- `public/videos/`, `public/posters/`: the MP4s and their covers
 
 ## Add a video
 
-1. Put the MP4 and a cover image in this folder.
-2. Copy an `.item` block in `index.html`, then change its title, video and cover.
-3. Push to `main`. GitHub Pages updates the site.
+1. Put the MP4 in `public/videos/` and its cover in `public/posters/`.
+2. Add an entry to `VIDEOS` in `src/videos.ts`.
+3. Push to `main`. The site updates after the Actions build.
 
 When you replace a video, give it a new file name so browsers don't show the old one from their cache.
 
 ## Run it locally
 
-Clone the repo and open `index.html` in a browser.
+```sh
+npm install
+npm run dev
+```
