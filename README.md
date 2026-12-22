@@ -2,6 +2,8 @@
 
 # ComputerVisionLad
 
+> 🚧 **Project in progress.** Nothing here is finished yet. The page and the videos are still drafts.
+
 A place for my computer vision lesson videos. I add new ones here over time, and anyone can watch them in the browser.
 
 **Watch: https://hengvichet123.github.io/computervisionlad/**
